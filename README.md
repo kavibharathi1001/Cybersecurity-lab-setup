@@ -20,7 +20,7 @@ This repository documents **Week 01** of my Cybersecurity Professional internshi
 
 The work covered installing the hypervisor, provisioning a Kali Linux guest, configuring an isolated lab network, verifying connectivity with real reconnaissance tooling, and capturing a baseline snapshot once everything was confirmed working.
 
-📄 Full write-up: [`report/Week01_Cybersecurity_Report.pdf`](report/Week01_Cybersecurity_Report.pdf)
+📄 **Full write-up:** [`Week01_Cybersecurity_Report.pdf`](Week01_Cybersecurity_Report.pdf)
 
 ---
 
@@ -51,26 +51,33 @@ The work covered installing the hypervisor, provisioning a Kali Linux guest, con
 ## 📁 Repository Structure
 
 ```
-networkwalks-B082-week1-Cybersecurity-lab-setup/
-├── README.md                     
-├── LICENSE
-├── .gitignore
-├── report/
-│   └── Week01_Cybersecurity_Report.pdf   # Full report with every screenshot & explanation
-└── screenshots/
-    ├── 01-virtualbox-download.png
-    ├── 02-virtualbox-install-complete.png
-    ├── 03-kali-download.png
-    ├── 04-vm-creation.png
-    ├── 05-hardware-allocation.png
-    ├── 06-vm-config-review.png
-    ├── 07-kali-desktop.png
-    ├── 08-ipv4-dns-config.png
-    ├── 09-browser-homepage.png
-    ├── 10-google-connectivity-check.png
-    ├── 11-baseline-snapshot.png
-    ├── 12-ifconfig-output.png
-    └── 13-ping-verification.png
+Cybersecurity-lab-setup/
+├── README.md
+├── Nat Network trobleshooting.md
+├── Week01_Cybersecurity_Report.pdf
+├── Week01_Cybersecurity_Report.docx
+└── Screenshots/
+    ├── virtualbox001.png
+    ├── Screenshot 2026-08-15 144033.png
+    ├── Screenshot 2026-08-15 144542.png
+    ├── Screenshot 2026-08-15 145407.png
+    ├── Screenshot 2026-08-15 145825.png
+    ├── Screenshot 2026-08-15 150736.png
+    ├── kalilinux01.png
+    ├── kalilinux1.png
+    ├── kali006.png
+    ├── kalinet001.png
+    ├── kalinet02.png
+    ├── kalinet0010.png
+    ├── kalinat008.png
+    ├── kalisnap007.png
+    ├── kaliweb001.png
+    ├── kaliweb002.png
+    ├── kaliweb003.png
+    ├── kaliweb004.png
+    ├── kalihome.png
+    ├── kaligoogle.png
+    └── googleping.png
 ```
 
 ---
@@ -78,101 +85,123 @@ networkwalks-B082-week1-Cybersecurity-lab-setup/
 ## 🖥️ Lab Setup Walkthrough
 
 ### 1. Installing Oracle VirtualBox
+
 Downloaded and installed **VirtualBox 6.1.22** on the host machine as the Type-2 hypervisor for the lab.
 
 <p align="center">
-<img src="screenshots/01-virtualbox-download.png" width="650" alt="VirtualBox download page">
-<br><sub>The official VirtualBox download page.</sub>
-</p>
-
-<p align="center">
-<img src="screenshots/02-virtualbox-install-complete.png" width="420" alt="VirtualBox install complete">
-<br><sub>Installation completed successfully.</sub>
+<img src="Screenshots/virtualbox001.png" width="650" alt="VirtualBox installation">
+<br><sub>Oracle VirtualBox installation.</sub>
 </p>
 
 ### 2. Installing Kali Linux
-Created a new VM named `kalilinux`, pointed at the Kali 2025.2 installer ISO, and allocated:
-- **2048 MB** base memory *(initial create dialog requested 4096 MB; final VM settings show 2048 MB)*
+
+Created a new VM named `kalilinux`, pointed it at the Kali 2025.2 installer ISO, and allocated:
+
+- **2048 MB** base memory
 - **1** virtual CPU
 - **25 GB** virtual disk
 
-VirtualBox's unattended-installation feature wasn't available for the Kali ISO (detected as an Ubuntu-based image), so the OS was installed manually.
+The OS was installed manually.
 
 <p align="center">
-<img src="screenshots/03-kali-download.png" width="650" alt="Kali Linux download page">
-<br><sub>The official Kali Linux download page — choosing the Virtual Machines image.</sub>
+<img src="Screenshots/kalilinux01.png" width="650" alt="Kali Linux VM creation">
+<br><sub>Kali Linux virtual machine setup.</sub>
 </p>
 
 <p align="center">
-<img src="screenshots/04-vm-creation.png" width="500" alt="VM creation dialog">
-<br><sub>Creating the kalilinux VM and attaching the installer ISO.</sub>
+<img src="Screenshots/kalilinux1.png" width="650" alt="Kali Linux hardware allocation">
+<br><sub>VM hardware allocation review.</sub>
 </p>
 
 <p align="center">
-<img src="screenshots/05-hardware-allocation.png" width="650" alt="Hardware allocation">
-<br><sub>Reviewing CPU allocation during setup.</sub>
-</p>
-
-<p align="center">
-<img src="screenshots/06-vm-config-review.png" width="700" alt="VM configuration review">
-<br><sub>Final VM configuration — 2048 MB RAM, Nested Paging + KVM Paravirtualization, 25 GB disk.</sub>
-</p>
-
-<p align="center">
-<img src="screenshots/07-kali-desktop.png" width="650" alt="Kali Linux desktop">
-<br><sub>Kali Linux desktop after a successful first boot.</sub>
+<img src="Screenshots/kali006.png" width="650" alt="Kali Linux VM configuration">
+<br><sub>Kali Linux VM configuration.</sub>
 </p>
 
 ### 3. Configuring the Network
-Set the guest's IPv4 configuration manually — static address **10.0.0.2/24**, gateway **10.0.0.1** — with **8.8.8.8** (Google Public DNS) added for reliable name resolution independent of the host network.
+
+Configured the Kali guest manually with a static address **10.0.0.2/24**, gateway **10.0.0.1**, and DNS server **8.8.8.8**.
 
 <p align="center">
-<img src="screenshots/08-ipv4-dns-config.png" width="550" alt="IPv4 and DNS configuration">
-<br><sub>Manual IPv4 addressing with DNS server 8.8.8.8 configured.</sub>
+<img src="Screenshots/kalinet001.png" width="650" alt="Initial Kali network configuration">
+<br><sub>Initial network configuration.</sub>
 </p>
-
-Verified outbound connectivity by loading the local Kali homepage and then a live public site:
 
 <p align="center">
-<img src="screenshots/09-browser-homepage.png" width="550" alt="Kali browser homepage">
-<img src="screenshots/10-google-connectivity-check.png" width="550" alt="Google connectivity check">
-<br><sub>Confirming the browser loads local and public content successfully.</sub>
+<img src="Screenshots/kalinet02.png" width="650" alt="Kali network configuration">
+<br><sub>Manual IPv4 and DNS configuration.</sub>
 </p>
-
-### 4. Creating a Baseline Snapshot
-Once the lab was fully verified and working, a snapshot was captured to preserve this known-good state — allowing safe, instant reverts before/after future pentesting exercises.
 
 <p align="center">
-<img src="screenshots/11-baseline-snapshot.png" width="700" alt="Baseline snapshot">
-<br><sub>Snapshot taken with the note: <i>"i have setup the ip configuration according to lab setup guide"</i>.</sub>
+<img src="Screenshots/kalinet0010.png" width="650" alt="Network troubleshooting verification">
+<br><sub>Network troubleshooting and verification.</sub>
 </p>
-
-### 5. Verifying the Network Fix
-Interface and connectivity were confirmed directly from the guest shell:
 
 <p align="center">
-<img src="screenshots/12-ifconfig-output.png" width="550" alt="ifconfig output">
-<img src="screenshots/13-ping-verification.png" width="550" alt="Ping verification">
-<br><sub>eth0 bound to 10.0.0.2/24, followed by a clean ping to 8.8.8.8 — 0% packet loss.</sub>
+<img src="Screenshots/kalinat008.png" width="650" alt="NAT network configuration">
+<br><sub>NAT network configuration.</sub>
 </p>
+
+### 4. Verifying Browser Connectivity
+
+Confirmed that the Kali browser could load both local and public web content.
+
+<p align="center">
+<img src="Screenshots/kaliweb001.png" width="550" alt="Kali browser verification 1">
+<img src="Screenshots/kaliweb002.png" width="550" alt="Kali browser verification 2">
+</p>
+
+<p align="center">
+<img src="Screenshots/kaliweb003.png" width="550" alt="Kali browser verification 3">
+<img src="Screenshots/kaliweb004.png" width="550" alt="Kali browser verification 4">
+</p>
+
+<p align="center">
+<img src="Screenshots/kalihome.png" width="650" alt="Kali local homepage">
+<br><sub>Kali local browser homepage.</sub>
+</p>
+
+<p align="center">
+<img src="Screenshots/kaligoogle.png" width="650" alt="Google connectivity from Kali">
+<br><sub>Google connectivity check from Kali Linux.</sub>
+</p>
+
+### 5. Creating a Baseline Snapshot
+
+Captured a VirtualBox snapshot after the lab was configured and verified to preserve a known-good environment state.
+
+<p align="center">
+<img src="Screenshots/kalisnap007.png" width="700" alt="VirtualBox baseline snapshot">
+<br><sub>Baseline snapshot created after successful configuration.</sub>
+</p>
+
+### 6. Verifying Network Connectivity
+
+Verified end-to-end connectivity directly from the Kali guest.
+
+<p align="center">
+<img src="Screenshots/googleping.png" width="650" alt="Ping 8.8.8.8 verification">
+<br><sub>Ping verification to Google's public DNS server (8.8.8.8).</sub>
+</p>
+
+For additional NAT troubleshooting, see [`Nat Network trobleshooting.md`](Nat%20Network%20trobleshooting.md).
 
 ---
 
 ## 📚 Key Lessons Learned
 
-- A virtual network adapter can be correctly configured on paper (IP, netmask, gateway, DNS) but still needs the interface actually brought **up** at the OS level (`ifconfig eth0 up`) before traffic flows.
-- Manual IPv4 configuration plus an independent public DNS server (8.8.8.8) keeps the lab's name resolution reliable regardless of what the host network provides.
-- Snapshotting **after** verifying the environment works — not immediately after install — ensures the preserved baseline is an actually-working state to revert to.
-- Manual Kali installation (rather than relying on VirtualBox's unattended-install) builds a clearer mental model of what the installer is actually doing.
-- Systematic verification (interface state → ping → browser check) catches issues a single "does the page load" check would miss.
+- A virtual network adapter can be correctly configured in the guest, but its interface must be brought up at the OS level before traffic flows.
+- Manual IPv4 configuration plus an independent public DNS server keeps lab name resolution reliable.
+- Snapshotting **after** verification preserves an actually working environment.
+- Manual Kali installation provides a clearer mental model of the installer process.
+- Verifying interface state, ping, browser access, and DNS catches problems individual checks may miss.
 
 ---
 
-
 ## 👤 Author
 
-**Kavibharathi**
-Cybersecurity Professional Program
+**Kavibharathi**  
+Cybersecurity Professional Program  
 Networkwalks Academy
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](#)
