@@ -89,7 +89,7 @@ Cybersecurity-lab-setup/
 Downloaded and installed **VirtualBox 6.1.22** on the host machine as the Type-2 hypervisor for the lab.
 
 <p align="center">
-<img src="Screenshots/virtualbox001.png" width="650" alt="VirtualBox installation">
+<img src="[Screenshots/virtualbox001.png](https://github.com/kavibharathi1001/Cybersecurity-lab-setup/blob/4b4dfd5ce52e209a9495bf4ae7250ae731807a8a/Screenshots/virtualbox001.png)" width="650" alt="VirtualBox installation">
 <br><sub>Oracle VirtualBox installation.</sub>
 </p>
 
